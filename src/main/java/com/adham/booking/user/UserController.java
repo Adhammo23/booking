@@ -1,5 +1,6 @@
 package com.adham.booking.user;
 
+import com.adham.booking.common.ApiResponse.ApiResponse;
 import com.adham.booking.user.dto.UserRequest;
 import com.adham.booking.user.dto.UserResponse;
 import jakarta.validation.Valid;
@@ -18,7 +19,12 @@ public class UserController {
     private final UserService userService;
 
     @PostMapping
-    public ResponseEntity<UserResponse> save(@Valid @RequestBody UserRequest userRequest){
-        return ResponseEntity.status(HttpStatus.CREATED).body(userService.save(userRequest));
+    public ResponseEntity<ApiResponse<UserResponse>> save(@Valid @RequestBody UserRequest userRequest){
+
+        UserResponse userResponse = userService.save(userRequest);
+
+        ApiResponse<UserResponse> response = ApiResponse.success(userResponse,"user created");
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 }
