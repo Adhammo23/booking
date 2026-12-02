@@ -3,6 +3,7 @@ package com.adham.booking.user;
 import com.adham.booking.user.dto.UserRequest;
 import com.adham.booking.user.dto.UserResponse;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -11,6 +12,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class UserService {
     private final UserRepository userRepository;
     private final Role LEARNER = Role.LEARNER;
+    private final PasswordEncoder passwordEncoder;
 
     @Transactional
     public UserResponse save(UserRequest user) {
@@ -20,6 +22,7 @@ public class UserService {
         User newUser = new User();
         newUser.setEmail(user.email());
         newUser.setPassword(user.password());
+        newUser.setPassword(passwordEncoder.encode(user.password()));
         newUser.setFullName(user.fullName());
         newUser.setRole(LEARNER);
 
